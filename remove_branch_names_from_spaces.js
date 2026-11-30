@@ -24,12 +24,20 @@ if (singleEventPageLocation !== null) {
 // and return the text that is before the first comma 
 // input <div class="s-lc-eventcard-heading-text s-lc-hide-long-text">Main Library (Downtown), Main 04 - 4th Floor - ForLit Gallery/Classroom</div>
 // output <div class="s-lc-eventcard-heading-text s-lc-hide-long-text">Main Library (Downtown)</div>
-let ourTextGroups = document.querySelectorAll(".s-lc-eventcard-heading-text-group");
+// have to wrap it in query, suppose i could have used a mutation observer though. 
 
-ourTextGroups.forEach((aTextGrp) => {
-    for (const child of aTextGrp.children) {
-        if (child === aTextGrp.children[1]) {
-            child.textContent = child.textContent.split(",")[0];
-        }
-    }
-});
+if (window.jQuery) {
+    jQuery(document).ajaxComplete(function() {
+        let ourTextGroups = document.querySelectorAll(".s-lc-eventcard-heading-text-group");
+
+
+        ourTextGroups.forEach((aTextGrp) => {
+            for (const child of aTextGrp.children) {
+                if (child === aTextGrp.children[1]) {
+                    child.textContent = child.textContent.split(",")[0];
+                }
+            }
+        });
+
+    });
+}
